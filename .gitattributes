@@ -1,0 +1,3 @@
+# Fins de linha LF em todo lugar: o hash do script do tema na CSP (index.html) depende disso.
+* text=auto eol=lf
+*.png binary

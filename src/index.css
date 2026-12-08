@@ -1,0 +1,272 @@
+@import 'tailwindcss';
+
+/* Tema escuro por classe (permite escolher claro/escuro/auto nas Configurações). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sistema visual "Sálvia" — valores e regras em docs/design/sistema-visual.md. */
+:root {
+  --fundo: #f4f4ef;
+  --superficie: #ffffff;
+  --preenchimento: #ecede7;
+  --segmento: #ffffff;
+  --separador: #e4e5df;
+  --texto: #1f2420;
+  --texto-suave: #676d68;
+  --marca: #4a6b57;
+  --sobre-marca: #ffffff;
+  /* Ação dentro do aviso, que tem fundo invertido. */
+  --marca-inversa: #8fb89d;
+  --vidro: rgb(255 255 255 / 0.78);
+  --sucesso: #34c759;
+  --sucesso-texto: #1f7a35;
+  --atencao: #ffcc00;
+  --atencao-texto: #8a5a00;
+  --aviso: #ff9500;
+  --aviso-texto: #b24a00;
+  --perigo: #ff3b30;
+  --perigo-texto: #c5221f;
+  /* Séries dos gráficos (validadas para daltonismo e contraste; ver docs/design/sistema-visual.md). */
+  --serie-entradas: #3d8b5e;
+  --serie-saidas: #5b6bc4;
+
+  /* Barra de abas flutuante: altura e distância do fim da tela (acima do indicador de início). */
+  --abas-altura: 62px;
+  --abas-base: max(1rem, env(safe-area-inset-bottom));
+  /* Onde termina a barra; avisos e o fim das listas ficam acima disto. */
+  --abas-topo: calc(var(--abas-base) + var(--abas-altura));
+}
+
+.dark {
+  --fundo: #0e100f;
+  --superficie: #1a1d1b;
+  --preenchimento: #262a27;
+  --segmento: #3a403b;
+  --separador: #2e332f;
+  --texto: #f2f4f1;
+  --texto-suave: #929a94;
+  --marca: #8fb89d;
+  --sobre-marca: #0e100f;
+  --marca-inversa: #4a6b57;
+  --vidro: rgb(26 29 27 / 0.78);
+  --sucesso: #30d158;
+  --sucesso-texto: #30d158;
+  --atencao: #ffd60a;
+  --atencao-texto: #ffd60a;
+  --aviso: #ff9f0a;
+  --aviso-texto: #ff9f0a;
+  --perigo: #ff453a;
+  --perigo-texto: #ff6961;
+  --serie-entradas: #5bb07f;
+  --serie-saidas: #8a97e6;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-preenchimento: var(--preenchimento);
+  --color-segmento: var(--segmento);
+  --color-separador: var(--separador);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-marca: var(--marca);
+  --color-sobre-marca: var(--sobre-marca);
+  --color-marca-inversa: var(--marca-inversa);
+  --color-vidro: var(--vidro);
+  --color-sucesso: var(--sucesso);
+  --color-sucesso-texto: var(--sucesso-texto);
+  --color-atencao: var(--atencao);
+  --color-atencao-texto: var(--atencao-texto);
+  --color-aviso: var(--aviso);
+  --color-aviso-texto: var(--aviso-texto);
+  --color-perigo: var(--perigo);
+  --color-perigo-texto: var(--perigo-texto);
+  --color-serie-entradas: var(--serie-entradas);
+  --color-serie-saidas: var(--serie-saidas);
+  /* Só o que flutua tem sombra: barra de abas, botão "+" e aviso. */
+  --shadow-flutuante: 0 8px 24px rgb(0 0 0 / 0.1);
+}
+
+/* Escala de texto (iOS). */
+@theme {
+  --text-destaque: 64px;
+  --text-destaque--line-height: 68px;
+  --text-destaque--letter-spacing: -0.03em;
+  --text-titulo-grande: 34px;
+  --text-titulo-grande--line-height: 41px;
+  --text-titulo-grande--letter-spacing: 0.01em;
+  --text-titulo: 20px;
+  --text-titulo--line-height: 25px;
+  --text-corpo: 17px;
+  --text-corpo--line-height: 22px;
+  --text-subtitulo: 15px;
+  --text-subtitulo--line-height: 20px;
+  --text-nota: 13px;
+  --text-nota--line-height: 18px;
+  --text-legenda: 12px;
+  --text-legenda--line-height: 16px;
+  --text-mini: 10px;
+  --text-mini--line-height: 12px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-fundo text-texto font-sans antialiased;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  /* 16 px ou mais: o Safari do iPhone não dá zoom ao focar o campo. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--marca);
+    outline-offset: 2px;
+  }
+
+  /* No iPhone a data fica à esquerda mesmo com text-align; alinha com as outras linhas do formulário. */
+  input[type='date']::-webkit-date-and-time-value {
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Em @layer components para que utilitários (ex.: [--grupo-recuo:50px]) possam sobrescrever. */
+@layer components {
+  /*
+   * Lista agrupada (iOS): fundo `superficie`, canto 16, divisória fina entre as linhas que começa
+   * depois do recuo (16 px; com ícone, mude `--grupo-recuo`). Conteúdo nunca tem sombra.
+   */
+  .grupo {
+    --grupo-recuo: 16px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--superficie);
+  }
+
+  .grupo > * + * {
+    position: relative;
+  }
+
+  .grupo > * + *::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: var(--grupo-recuo);
+    height: 1px;
+    background: var(--separador);
+    pointer-events: none;
+  }
+
+  /* O canto arredondado cortaria o anel de foco de uma linha inteira; ele vai para dentro.
+     A chave fica afastada da borda e mantém o anel por fora. */
+  .grupo :focus-visible:not(.interruptor) {
+    outline-offset: -2px;
+  }
+}
+
+/* Chave liga/desliga no estilo iOS, feita sobre um checkbox de verdade. */
+.interruptor {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: 9999px;
+  background: var(--preenchimento);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.interruptor::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.18),
+    0 0 1px rgb(0 0 0 / 0.12);
+  transition: transform 0.2s;
+}
+
+.interruptor:checked {
+  background: var(--marca);
+}
+
+.interruptor:checked::before {
+  transform: translateX(20px);
+}
+
+/* Painel inferior (<dialog>) e avisos: entram de baixo para cima. */
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.painel-inferior[open] {
+  animation: subir 0.22s ease-out;
+}
+
+.aviso {
+  animation: surgir 0.18s ease-out;
+}
+
+/* PIN errado: os pontos tremem de lado, como no iPhone. */
+@keyframes tremer {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+.tremer {
+  animation: tremer 0.36s ease-in-out;
+}

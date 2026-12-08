@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Só o próprio app e as 3 APIs de cotações do Investir. O hash é o do script do tema, abaixo: mudou o script, mude o hash (src/lib/csp.test.ts confere). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mZU+ZzCN0AqZsomH9ol28lZnFl9/T1AkyYXtuycIruU='; style-src 'self'; img-src 'self'; connect-src 'self' https://api.bcb.gov.br https://economia.awesomeapi.com.br https://api.coingecko.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="description" content="Controle financeiro pessoal: quanto posso gastar hoje, na semana e no mês." />
+    <meta name="theme-color" content="#f4f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e100f" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Financy" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
+    <script>
+      (function () {
+        var p = localStorage.getItem('financy-tema');
+        var escuro = p === 'escuro' || (p !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (escuro) document.documentElement.classList.add('dark');
+      })();
+    </script>
+    <title>Financy</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
